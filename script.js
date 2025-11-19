@@ -20,36 +20,37 @@ function playGame() {
     if (humanScore > computerScore) console.log("You won!");
     else if (computerScore > humanScore) console.log("You lost!");
     else console.log("Its a draw!");
+}
 
-    function getComputerChoice() {
-        let choice = ["rock", "paper", "scissors"]
-        return choice[Math.floor(Math.random() * choice.length)];
+function getComputerChoice() {
+    let choice = ["rock", "paper", "scissors"]
+    return choice[Math.floor(Math.random() * choice.length)];
+}
+
+function getHumanChoice() {
+    return prompt("Rock, Paper or Scissors?");
+}
+
+const winCon = {
+    rock: "scissors",
+    scissors: "paper",
+    paper: "rock"
+}
+
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+        console.log(`Its a draw!! You both chose ${humanChoice} `);
+        return "draw";
     }
 
-    function getHumanChoice() {
-        return prompt("Rock, Paper or Scissors?");
-    }
-
-    const winCon = {
-        rock: "scissors",
-        scissors: "paper",
-        paper: "rock"
-    }
-
-    function playRound(humanChoice, computerChoice) {
-        if (humanChoice === computerChoice) {
-            console.log(`Its a draw!! You both chose ${humanChoice} `);
-            return "draw";
-        }
-
-        if (winCon[humanChoice] === computerChoice) {
-            console.log(`You won!!${humanChoice} beats ${computerChoice}`);
-            return "won";
-        } else {
-            console.log(`You lost... ${humanChoice} loses to ${computerChoice}`);
-            return "lost";
-        }
+    if (winCon[humanChoice] === computerChoice) {
+        console.log(`You won!!${humanChoice} beats ${computerChoice}`);
+        return "won";
+    } else {
+        console.log(`You lost... ${humanChoice} loses to ${computerChoice}`);
+        return "lost";
     }
 }
+
 
 playGame();
