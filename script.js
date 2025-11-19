@@ -1,10 +1,16 @@
 function playGame() {
     let computerScore = 0;
     let humanScore = 0;
+    let round = 1;
+    let btn = document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', event => {
+            console.log(event.target.textContent)
+        })
+    });
 
-    
 
-    for (let round = 1; round <= 5; round++) {
+    //Ta bort logiken för 5 rundor
+    for (let roundd = 1; roundd <= 5; roundd++) {
         const computerChoice = getComputerChoice();
         const humanChoice = getHumanChoice().toLowerCase();
 
@@ -19,13 +25,13 @@ function playGame() {
         console.log(`Your score: ${humanScore} Computer score: ${computerScore}`);
     }
     const finalMessage =
-    humanScore > computerScore ? "You won!" :
-    computerScore > humanScore ? "You lost!" :
-    "Its a draw!";
-    
+        humanScore > computerScore ? "You won!" :
+            computerScore > humanScore ? "You lost!" :
+                "Its a draw!";
+
     console.log(finalMessage)
 
-    
+
 }
 
 function getComputerChoice() {
