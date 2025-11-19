@@ -1,21 +1,21 @@
 function playGame() {
     let computerScore = 0;
     let humanScore = 0;
-    let round = 1;
-
-    while (round <= 5) {
+    
+    for (let round = 1; round <= 5; round++) {
         const computerChoice = getComputerChoice();
         const humanChoice = getHumanChoice().toLowerCase();
+        
         console.log(`You: ${humanChoice}`);
         console.log(`Computer: ${computerChoice}`);
-        let status = playRound(humanChoice, computerChoice);
-        if (status === "won") {
-            humanScore++
-        } else if (status === "lost") {
-            computerScore++
-        }
+        
+        const status = playRound(humanChoice, computerChoice);
+        
+        if (status === "won") humanScore++;
+        if (status === "lost") computerScore++;
+
         console.log(`Your score: ${humanScore} Computer score: ${computerScore}`);
-        round++;
+        
     }
 }
 
@@ -54,6 +54,8 @@ function playRound(humanChoice, computerChoice) {
         return "lost";
     }
 }
+
+
 
 playGame();
 
