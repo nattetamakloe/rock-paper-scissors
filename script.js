@@ -2,6 +2,11 @@ function playGame() {
     let computerScore = 0;
     let humanScore = 0;
 
+    const finalMessage =
+    humanScore > computerScore ? "You won!" :
+    computerScore > humanScore ? "You lost!" :
+    "Its a draw!";
+
     for (let round = 1; round <= 5; round++) {
         const computerChoice = getComputerChoice();
         const humanChoice = getHumanChoice().toLowerCase();
@@ -16,10 +21,9 @@ function playGame() {
 
         console.log(`Your score: ${humanScore} Computer score: ${computerScore}`);
     }
+    console.log(finalMessage)
 
-    if (humanScore > computerScore) console.log("You won!");
-    else if (computerScore > humanScore) console.log("You lost!");
-    else console.log("Its a draw!");
+    
 }
 
 function getComputerChoice() {
@@ -43,6 +47,7 @@ function playRound(humanChoice, computerChoice) {
         return "invalid";
 
     }
+
     if (humanChoice === computerChoice) {
         console.log(`Its a draw!! You both chose ${humanChoice} `);
         return "draw";
@@ -51,11 +56,10 @@ function playRound(humanChoice, computerChoice) {
     if (winCon[humanChoice] === computerChoice) {
         console.log(`You won!!${humanChoice} beats ${computerChoice}`);
         return "won";
-    } else {
-        console.log(`You lost... ${humanChoice} loses to ${computerChoice}`);
-        return "lost";
     }
-}
+    console.log(`You lost... ${humanChoice} loses to ${computerChoice}`);
+    return "lost";
 
+}
 
 playGame();
