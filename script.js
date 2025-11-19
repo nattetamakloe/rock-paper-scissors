@@ -38,6 +38,11 @@ const winCon = {
 }
 
 function playRound(humanChoice, computerChoice) {
+    if (!winCon[humanChoice]) {
+        console.log("Invalid choice. Try again.");
+        return "invalid";
+
+    }
     if (humanChoice === computerChoice) {
         console.log(`Its a draw!! You both chose ${humanChoice} `);
         return "draw";
