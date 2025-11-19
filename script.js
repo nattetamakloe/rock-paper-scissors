@@ -2,10 +2,7 @@ function playGame() {
     let computerScore = 0;
     let humanScore = 0;
 
-    const finalMessage =
-    humanScore > computerScore ? "You won!" :
-    computerScore > humanScore ? "You lost!" :
-    "Its a draw!";
+    
 
     for (let round = 1; round <= 5; round++) {
         const computerChoice = getComputerChoice();
@@ -21,6 +18,11 @@ function playGame() {
 
         console.log(`Your score: ${humanScore} Computer score: ${computerScore}`);
     }
+    const finalMessage =
+    humanScore > computerScore ? "You won!" :
+    computerScore > humanScore ? "You lost!" :
+    "Its a draw!";
+    
     console.log(finalMessage)
 
     
