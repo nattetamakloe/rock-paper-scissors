@@ -2,27 +2,41 @@ function playGame() {
     let computerScore = 0;
     let humanScore = 0;
     let round = 1;
+    const gameInfo = document.querySelector('#results');
+    const choices = document.createElement("p");
+    const score = document.createElement("p");
+    choices.textContent = `Results `;
+    score.textContent = `You: ${humanScore} - Computer: ${computerScore}`;
+    gameInfo.appendChild(choices);
+    gameInfo.appendChild(textContent);
+    
+
     let btn = document.querySelectorAll('.btn').forEach(btn => {
         btn.addEventListener('click', event => {
-            console.log(event.target.textContent)
+            const computerChoice = getComputerChoice();
+            const humanChoice = event.target.textContent;
+            print(`Results: You: ${humanChoice} - Computer: ${computerChoice}`);
         })
     });
 
+    function print(msg) {
+        let result = document.querySelector('#results');
+        result.innerText = msg;
+    };
 
-    //Ta bort logiken för 5 rundor
-    for (let roundd = 1; roundd <= 5; roundd++) {
-        const computerChoice = getComputerChoice();
-        const humanChoice = getHumanChoice().toLowerCase();
+    
 
-        console.log(`You: ${humanChoice}`);
-        console.log(`Computer: ${computerChoice}`);
+
+    
+
+
 
         const result = playRound(humanChoice, computerChoice);
 
         if (result === "won") humanScore++;
         if (result === "lost") computerScore++;
 
-        console.log(`Your score: ${humanScore} Computer score: ${computerScore}`);
+        console.log(`Your score: ${humanScore} - Computer score: ${computerScore}`);
     }
     const finalMessage =
         humanScore > computerScore ? "You won!" :
@@ -32,10 +46,10 @@ function playGame() {
     console.log(finalMessage)
 
 
-}
+
 
 function getComputerChoice() {
-    let choice = ["rock", "paper", "scissors"]
+    let choice = ["Rock", "Paper", "Scissors"]
     return choice[Math.floor(Math.random() * choice.length)];
 }
 
