@@ -12,6 +12,7 @@ function playGame() {
 
     const score = document.createElement('p');
     score.textContent = `You: ${humanScore} - Computer: ${computerScore}`;
+    score.style.whiteSpace = "pre-line"
     gameInfo.appendChild(score);
 
 
@@ -27,6 +28,16 @@ function playGame() {
             if (result === "lost") computerScore++;
             score.textContent = `You: ${humanScore} - Computer: ${computerScore}`;
 
+            if (humanScore == 5 || computerScore == 5) {
+                const finalMessage =
+                    humanScore > computerScore ? "You won!" : "You lost!";
+                score.textContent += "\n" + finalMessage;
+                let btn = document.querySelectorAll('.btn').forEach(btn => btn.disabled = true);
+
+
+            };
+
+
         })
     });
 
@@ -41,7 +52,7 @@ function playGame() {
             return "invalid";
         }
 
-        print(`Results: You: ${humanChoice} - Computer: ${computerChoice}`);
+        console.log(`Results: You: ${humanChoice} - Computer: ${computerChoice}`);
         if (humanChoice === computerChoice) {
             console.log(`Its a draw!! You both chose ${humanChoice} `);
             return "draw";
@@ -56,24 +67,9 @@ function playGame() {
 
     }
 
-    function print(msg) {
-
-    }
 
 
 
-
-
-
-    
-
-
-    const finalMessage =
-        humanScore > computerScore ? "You won!" :
-            computerScore > humanScore ? "You lost!" :
-                "Its a draw!";
-
-    console.log(finalMessage)
 
 
 }
